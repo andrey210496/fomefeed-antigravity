@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overscroll-behavior: none;
+  }
+
+  body {
+    @apply bg-dark-950 text-white font-body;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 0px;
+    background: transparent;
+  }
+
+  ::selection {
+    background: rgba(255, 107, 43, 0.3);
+    color: white;
+  }
+
+  input, textarea, select {
+    @apply font-body;
+  }
+}
+
+@layer components {
+  .glass {
+    background: rgba(26, 26, 46, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-light {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .gradient-brand {
+    background: linear-gradient(135deg, #FF6B2B 0%, #FF8C55 50%, #FB923C 100%);
+  }
+
+  .gradient-brand-text {
+    background: linear-gradient(135deg, #FF6B2B 0%, #FFB088 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-dark {
+    background: linear-gradient(180deg, rgba(10, 10, 20, 0) 0%, rgba(10, 10, 20, 0.8) 50%, #0A0A14 100%);
+  }
+
+  .gradient-dark-top {
+    background: linear-gradient(0deg, rgba(10, 10, 20, 0) 0%, rgba(10, 10, 20, 0.6) 100%);
+  }
+
+  .btn-primary {
+    @apply gradient-brand text-white font-display font-semibold px-6 py-3 rounded-2xl 
+           transition-all duration-300 hover:shadow-lg hover:shadow-brand-500/25 
+           active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply glass text-white font-display font-medium px-6 py-3 rounded-2xl 
+           transition-all duration-300 hover:bg-white/10 active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply text-white/60 font-body font-medium px-4 py-2 rounded-xl 
+           transition-all duration-200 hover:text-white hover:bg-white/5 active:scale-95;
+  }
+
+  .input-field {
+    @apply w-full bg-dark-800/50 border border-white/10 rounded-2xl px-4 py-3.5 
+           text-white placeholder:text-white/30 font-body
+           focus:outline-none focus:border-brand-500/50 focus:ring-2 focus:ring-brand-500/20
+           transition-all duration-200;
+  }
+
+  .card {
+    @apply glass rounded-3xl p-6 transition-all duration-300;
+  }
+
+  .card-hover {
+    @apply card hover:border-brand-500/20 hover:shadow-lg hover:shadow-brand-500/5;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium;
+  }
+
+  .badge-brand {
+    @apply badge bg-brand-500/15 text-brand-400;
+  }
+
+  .badge-success {
+    @apply badge bg-emerald-500/15 text-emerald-400;
+  }
+
+  .badge-warning {
+    @apply badge bg-amber-500/15 text-amber-400;
+  }
+
+  .badge-error {
+    @apply badge bg-red-500/15 text-red-400;
+  }
+
+  /* Feed specific */
+  .feed-container {
+    @apply h-[100dvh] w-full overflow-hidden snap-y snap-mandatory;
+    scroll-snap-type: y mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .feed-item {
+    @apply h-[100dvh] w-full snap-start snap-always relative;
+  }
+
+  .story-ring {
+    background: conic-gradient(from 0deg, #FF6B2B, #FFB088, #FF8C55, #FF6B2B);
+    padding: 2.5px;
+    border-radius: 50%;
+  }
+
+  .story-ring-seen {
+    background: conic-gradient(from 0deg, #6C757D, #ADB5BD, #6C757D);
+    padding: 2px;
+    border-radius: 50%;
+  }
+
+  /* Progress bar for stories */
+  .story-progress {
+    @apply h-0.5 rounded-full transition-all duration-100 ease-linear;
+  }
+
+  .story-progress-active {
+    @apply bg-white;
+  }
+
+  .story-progress-inactive {
+    @apply bg-white/30;
+  }
+
+  .story-progress-complete {
+    @apply bg-white;
+  }
+
+  /* Skeleton loading */
+  .skeleton {
+    @apply bg-dark-700/50 rounded-xl animate-pulse;
+  }
+
+  /* Safe areas for mobile */
+  .safe-top {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
